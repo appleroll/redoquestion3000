@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Grade Defumbler",
-  description: "Grade Defumbler is a tool to help students redo their wrong answers and review mistakes they've made..",
+  description: "Grade Defumbler is a tool to help YOU, the student, redo their wrong answers and review mistakes they've made..",
 };
 
 export default function RootLayout({

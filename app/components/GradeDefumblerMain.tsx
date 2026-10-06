@@ -23,7 +23,8 @@ export default function GradeDefumblerMain() {
     createNewTest,
     deleteTest,
     renameTest,
-    updateActiveTestQuestions
+    updateActiveTestQuestions,
+    updateActiveTestReflections
   } = useTestManager();
 
   const { isProcessing, processFiles } = useImageProcessor();
@@ -59,6 +60,7 @@ export default function GradeDefumblerMain() {
               globalMode={globalMode}
               isProcessing={isProcessing}
               onQuestionsUpdate={updateActiveTestQuestions}
+              onReflectionsUpdate={updateActiveTestReflections}
               onProcessFiles={processFiles}
             />
             {/* Show floating toolbar only if the active set actually has images to edit */}

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import localforage from 'localforage';
-import { QuestionItem, QuestionSet } from '../types';
+import { QuestionItem, QuestionSet, ReflectionRow } from '../types';
 
 /**
  * Custom hook to manage the state of the tests (sets of questions) and persistence to localforage.
@@ -43,7 +43,7 @@ export function useTestManager() {
    * Create a new empty set and set it as active
    */
   const createNewTest = () => {
-    let testName = prompt('Enter a name for the new set:', `New Set ${tests.length + 1}`);
+    let testName = window.prompt('Enter a name for the new set:', `New Set ${tests.length + 1}`);
     if (testName === null) return; // User cancelled
     const newTest: QuestionSet = {
       id: Math.random().toString(36).substr(2, 9),
@@ -78,6 +78,10 @@ export function useTestManager() {
     setTests(prev => prev.map(t => t.id === activeTestId ? { ...t, questions: newQuestions } : t));
   };
 
+  const updateActiveTestReflections = (reflectionRows: ReflectionRow[]) => {
+    setTests(prev => prev.map(t => t.id === activeTestId ? { ...t, reflectionRows } : t));
+  };
+
   return {
     tests,
     setTests,
@@ -88,6 +92,7 @@ export function useTestManager() {
     createNewTest,
     deleteTest,
     renameTest,
-    updateActiveTestQuestions
+    updateActiveTestQuestions,
+    updateActiveTestReflections
   };
 }

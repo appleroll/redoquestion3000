@@ -4,12 +4,14 @@ import { Upload, Plus } from 'lucide-react';
 import { QuestionItem, QuestionSet } from '../types';
 import { QuestionCard } from '../QuestionCard';
 import { GlobalMode } from './FloatingToolbar';
+import { ReflectionTable } from './ReflectionTable';
 
 interface ActiveTestProps {
   set: QuestionSet;
   globalMode: GlobalMode;
   isProcessing: boolean;
   onQuestionsUpdate: (newQuestions: QuestionItem[]) => void;
+  onReflectionsUpdate: (rows: NonNullable<QuestionSet['reflectionRows']>) => void;
   onProcessFiles: (files: File[]) => Promise<QuestionItem[]>;
 }
 
@@ -17,7 +19,7 @@ interface ActiveTestProps {
  * Component representing the active selected set. It handles drag and drop uploading,
  * reordering questions, and inline insertions.
  */
-export function ActiveTest({ set, globalMode, isProcessing, onQuestionsUpdate, onProcessFiles }: ActiveTestProps) {
+export function ActiveTest({ set, globalMode, isProcessing, onQuestionsUpdate, onReflectionsUpdate, onProcessFiles }: ActiveTestProps) {
   
   // Handles main dropzone logic at the bottom or empty state
   const onDrop = useCallback(async (acceptedFiles: File[]) => {
@@ -71,6 +73,8 @@ export function ActiveTest({ set, globalMode, isProcessing, onQuestionsUpdate, o
           </span>
         </h1>
       </div>
+
+      <ReflectionTable rows={set.reflectionRows} onChange={onReflectionsUpdate} />
 
       {set.questions.length === 0 ? (
         // Empty State Dropzone
